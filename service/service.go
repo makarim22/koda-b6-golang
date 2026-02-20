@@ -56,5 +56,18 @@ fmt.Println("\n" + strings.Repeat("=", 50))
 	fmt.Println(strings.Repeat("=", 50))
 }
 
+func (o *Order) AddItem(item MenuItem, qty int ){
+	fmt.Println("\n" + strings.Repeat("=", 50))
+
+	for i, cartItem := range o.Items {
+		if cartItem.MenuItem.ID == item.ID{
+			o.Items[i].Qty += qty
+			fmt.Printf("%s ditambah %d (Total: %d)\n", item.Name, qty, o.Items[i].Qty)
+			return
+		}
+	}
+	o.Items = append(o.Items, CartItem{MenuItem: item, Qty: qty})
+	fmt.Printf(" %s ditambahkan ke keranjang (%d)\n", item.Name, qty)
+}
 
 
