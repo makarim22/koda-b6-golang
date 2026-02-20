@@ -70,4 +70,21 @@ func (o *Order) AddItem(item MenuItem, qty int ){
 	fmt.Printf(" %s ditambahkan ke keranjang (%d)\n", item.Name, qty)
 }
 
+func(o *Order) DisplayCart(){
+    fmt.Println("keranjang belanja saat ini:")
+
+	total := 0.0
+	for i, item := range o.Items{
+		subTotal := item.MenuItem.Price * float64(item.Qty)
+		total += subTotal
+		fmt.Printf("[%d] %-25s Rp %.0f x %d = Rp %.0f\n",
+			i+1, item.MenuItem.Name, item.MenuItem.Price, item.Qty, subTotal)
+	}
+	
+	fmt.Println(strings.Repeat("-", 60))
+	fmt.Printf("Total: Rp %.0f\n", total)
+	fmt.Println(strings.Repeat("=", 60))
+	o.Total = total
+}
+
 

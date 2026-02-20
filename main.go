@@ -28,7 +28,9 @@ func main () {
 	for {
 		fmt.Println("selamat datang di menu utama")
 		fmt.Println("[1] Lihat Menu")
-		fmt.Println("[2] Masukkan keranjang")
+		fmt.Println("[2] Masukkan Id Product")
+		fmt.Println("[3] ")
+		
 
 		choice, _ := reader.ReadString('\n')
 		choice = strings.TrimSpace(choice)
@@ -56,7 +58,10 @@ func main () {
 				break
 			}
 			currentOrder.AddItem(restaurant.Menu[id-1], qty)
+			case "3":
+	        currentOrder.DisplayCart()
 	}
+
 }
 
 }
