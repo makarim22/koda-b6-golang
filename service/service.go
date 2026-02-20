@@ -28,7 +28,7 @@ type Order struct {
 type Restaurant struct {
 	Menu      []MenuItem
 	Orders    []Order
-	orderChan chan Order
+	OrderChan chan Order
 }
 
 func (r *Restaurant) InitMenu() {
