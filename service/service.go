@@ -87,4 +87,34 @@ func(o *Order) DisplayCart(){
 	o.Total = total
 }
 
+func (o *Order) RemoveItem (index int) bool {
+  if index < 0 || index > len(o.Items){
+	fmt.Println("item tidak ditemukan")
+	return false
+  }
+ 
+  removedItem := o.Items[index].MenuItem.Name
+  
+  o.Items = append(o.Items[:index], o.Items[index+1:]...)
+
+  fmt.Printf("%s dihapus dari keranjang\n", removedItem)
+  return true
+}
+
+func (r *Restaurant) ProcessOrder(order Order, resultChan chan string){
+	fmt.Println("pesanan sedang diproses")
+	time.Sleep(3 * time.Second)
+
+	order.Status = "selesai"
+    order.OrderID = fmt.Sprintf("ORD-%d", time.Now().Unix())
+
+	r.Orders = append(r.Orders, order)
+
+	resultChan <- fmt.Sprintf("\n%s\n Pesanan #%s berhasil dibuat! \n total : Rp%.0f\n estimasi waktu : 30 menit\n%s",
+    strings.Repeat("=",50), order.OrderID, order.Total, strings.Repeat("=",50))
+
+
+
+
+}
 

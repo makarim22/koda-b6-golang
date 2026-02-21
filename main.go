@@ -28,8 +28,11 @@ func main () {
 	for {
 		fmt.Println("selamat datang di menu utama")
 		fmt.Println("[1] Lihat Menu")
-		fmt.Println("[2] Masukkan Id Product")
-		fmt.Println("[3] ")
+		fmt.Println("[2] Tambah Item ke keranjang: Masukkan Id Product")
+		fmt.Println("[3] Lihat Keranjang")
+		fmt.Println("[4] Hapus item dari keranjang: Masukkan Id product")
+		fmt.Println("[5] Checkout product")
+
 		
 
 		choice, _ := reader.ReadString('\n')
@@ -40,7 +43,7 @@ func main () {
 			restaurant.DisplayMenu()
 		    case "2":
             restaurant.DisplayMenu()
-			fmt.Println("masukkan ke keranjang")
+			fmt.Println("Pilih product: masukkan id")
 			idStr, err := reader.ReadString('\n')
 			idStr = strings.TrimSpace(idStr)
 			id, err := strconv.Atoi(idStr)
@@ -59,7 +62,43 @@ func main () {
 			}
 			currentOrder.AddItem(restaurant.Menu[id-1], qty)
 			case "3":
-	        currentOrder.DisplayCart()
+            currentOrder.DisplayCart()
+
+			case "4":
+			
+			fmt.Println("hapus item dari keranjang")
+			fmt.Println("masukkan nomor barang yang ingin dihapus")
+
+			idNum , _ := reader.ReadString('\n')
+			idNum = strings.TrimSpace(idNum)
+			id, err := strconv.Atoi(idNum)
+	        if err != nil{
+				currentOrder.RemoveItem(id-1)
+			}
+			fmt.Println("berhasil menghapus item!")
+		    case "5":
+				if len(currentOrder.Items) < 1 {
+					fmt.Println("keranjang belanja Anda kosong!")
+					break
+				}
+
+			currentOrder.DisplayCart()
+			fmt.Println("lanjutkan checkout? {ya/tidak}")
+
+			confirm, _ := reader.ReadString('\n')
+			confirm = strings.TrimSpace(confirm)
+
+			if confirm == "YA" || confirm == "ya"{
+               resultChan := make(chan string)
+
+			   go restaurant.ProcessOrder(currentOrder, resultChan)
+
+			   result := <- resultChan
+			   fmt.Println(result)
+
+			   currentOrder = service.Order{Items: []service.CartItem{}}
+			}
+
 	}
 
 }
